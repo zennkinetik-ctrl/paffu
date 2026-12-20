@@ -221,8 +221,8 @@ body.menu-open #menuBtn .ic-burger{display:none}
 .modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal-scrim{position:absolute;inset:0;background:rgba(47,71,87,.5)}
 .modal-box{position:relative;z-index:1;background:var(--sand);width:min(920px,100%);max-height:calc(100% - 32px);overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
-.modal-img{position:relative;min-height:360px;background:var(--sea)}
-.modal-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modal-img{position:relative;min-height:360px;background:var(--sea);touch-action:pan-y;user-select:none}
+.modal-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
 .modal-body{padding:40px 32px;display:flex;flex-direction:column;gap:16px;min-width:0}
 .modal-body h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:40px;line-height:1.05}
 .modal-body p{margin:0;color:var(--ink-2);line-height:1.65}
@@ -1646,7 +1646,14 @@ if (!window.__EXPIRED) (function(){
     } else paintVar();
     var th = document.getElementById('mThumbs'); var fs = esModelo(p) ? [] : (p.fotos||[]);
     th.innerHTML = fs.length>1 ? fs.map(function(f,k){ return '<button type="button" data-f="'+esc(f)+'" aria-label="Foto '+(k+1)+'"'+(k===0?' aria-current="true"':'')+'><img src="'+esc(R(f))+'" alt=""></button>'; }).join('') : '';
-    th.onclick = function(e){ var b=e.target.closest('[data-f]'); if(!b) return; document.getElementById('mImg').src=R(b.dataset.f); th.querySelectorAll('button').forEach(function(x){x.removeAttribute('aria-current');}); b.setAttribute('aria-current','true'); };
+    function verFoto(b){ document.getElementById('mImg').src=R(b.dataset.f); th.querySelectorAll('button').forEach(function(x){x.removeAttribute('aria-current');}); b.setAttribute('aria-current','true'); b.scrollIntoView({block:'nearest',inline:'nearest'}); }
+    th.onclick = function(e){ var b=e.target.closest('[data-f]'); if(!b) return; verFoto(b); };
+    /* Deslizar la foto hacia los lados para ver la siguiente o la anterior */
+    var mi = document.querySelector('.modal-img'), sx=null, sy=0;
+    mi.onpointerdown = function(e){ if(e.target.closest('.m-thumbs')) return; sx=e.clientX; sy=e.clientY; };
+    mi.onpointerup = mi.onpointercancel = function(e){ if(sx===null) return; var dx=e.clientX-sx, dy=e.clientY-sy; sx=null;
+      var bs=[].slice.call(th.querySelectorAll('button')); if(bs.length<2 || Math.abs(dx)<40 || Math.abs(dx)<Math.abs(dy)) return;
+      var i=bs.findIndex(function(x){return x.getAttribute('aria-current')==='true';}); i=(i+(dx<0?1:-1)+bs.length)%bs.length; verFoto(bs[i]); };
     document.getElementById('mDesc').textContent = p.desc || 'Confeccionado a mano en nuestro taller de Pichilemu, en pequeñas producciones.';
     document.getElementById('mMat').textContent = p.mat || '—';
     document.getElementById('mStock').textContent = p.st==='ok' ? (porCant(p) ? 'Disponible · ' + quedan(p).toLowerCase() : unica(p) ? 'Disponible · pieza única' : 'Disponible') : STLABEL[p.st];
