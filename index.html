@@ -801,6 +801,16 @@ body{color:#3E2A20}
 .subs .cat-row{margin-top:-70px;padding:0 12px 14px}
 .subs .cat-row b{font-size:clamp(20px,5.4vw,34px)!important;max-width:100%;overflow-wrap:anywhere;line-height:1.02}
 .subs .cat-row span{font-size:11px;letter-spacing:.12em}
+
+/* ---------- Nuestra historia ---------- */
+.historia{background:#F3EAE0;color:#2A1D17;scroll-margin-top:80px}
+.hist-in{max-width:1280px;margin:0 auto;padding:88px var(--gutter-r) 88px var(--gutter-l);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.hist-ph{margin:0;border-radius:22px;overflow:hidden}
+.hist-ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:72% 50%}
+.hist-copy h2{margin:0 0 24px;font-family:var(--f-display);font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;color:#2A1D17}
+.hist-copy p{margin:0 0 16px;max-width:58ch;font-size:17px;line-height:1.65;color:#4A362C}
+.hist-copy .hist-firma{margin:24px 0 0;font-weight:500;color:#2A1D17}
+@media (max-width:800px){.hist-in{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:48px 56px}.hist-ph img{aspect-ratio:1/1;object-position:85% 50%}}
 </style>
 
 <!-- ================= TIENDA ================= -->
@@ -864,6 +874,7 @@ body{color:#3E2A20}
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
       </button>
       <div class="m-list" id="mg-nos">
+        <a class="m-sub" href="#historia" data-close>Nuestra historia</a>
         <a class="m-sub" href="#tienda-fisica" data-close>Tienda y taller en Pichilemu</a>
         <a class="m-sub js-maps" href="#" target="_blank" rel="noopener">Cómo llegar <small>Google Maps</small></a>
         <a class="m-sub" href="#resenas" data-close>Reseñas</a>
@@ -951,18 +962,19 @@ body{color:#3E2A20}
     </section>
   </div>
 
-  <section class="world" id="home" aria-labelledby="worldT">
-    <svg class="world-line" viewBox="0 0 1200 1100" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 120 C 180 60, 260 260, 420 210 S 640 40, 760 170 S 900 420, 1060 330 S 1180 260, 1240 300" /><path d="M-30 640 C 140 560, 300 760, 470 690 S 700 520, 820 650 S 1010 880, 1240 760" /><path d="M120 1120 C 260 980, 420 1060, 560 980 S 820 900, 980 1010" /></svg>
-    <div class="world-in">
-      <figure class="w-ph w-a"><img data-src="tejidos-piezas-unicas-1" alt="Chaqueta tejida a mano en tonos turquesa" loading="lazy"></figure>
-      <div class="w-copy">
-        <h2 id="worldT">Paffu es ropa cosida y tejida a mano en Pichilemu, para abrigar bonito a grandes y pequeños.</h2>
-        <p>Cortamos, cosemos y tejemos en pequeñas producciones. Cuando se agota una talla, no siempre vuelve.</p>
-        <a class="btn-oval" href="#tienda-fisica">Conoce la casita Paffu</a>
+  <section class="historia" id="historia" aria-labelledby="historiaT">
+    <div class="hist-in">
+      <figure class="hist-ph"><img src="img/web/nuestra-historia-2.webp" width="2000" height="1333" alt="Gigi y Patty, de Paffu, sonriendo en su taller de costura" loading="lazy"></figure>
+      <div class="hist-copy">
+        <h2 id="historiaT">Nuestra historia</h2>
+        <p>PAFFU nació en 2016 en Pichilemu, a partir de un sueño familiar y del deseo de crear algo propio, donde la creatividad, el diseño y el amor por los detalles pudieran encontrarse.</p>
+        <p>Lo que comenzó como un pequeño proyecto de tejido y confección fue creciendo poco a poco, transformándose en una marca dedicada al diseño y creación de prendas, accesorios y productos textiles, pensados para acompañar a niños y familias en sus distintas etapas.</p>
+        <p>Detrás de PAFFU hay una historia de esfuerzo, aprendizaje y mucho trabajo hecho con dedicación. Somos un equipo que disfruta crear, explorar nuevas ideas y dar vida a productos que tengan identidad, personalidad y un sello propio.</p>
+        <p>Con los años hemos evolucionado, ampliado nuestras colecciones y encontrado nuevas formas de expresar lo que somos, manteniendo siempre nuestra esencia: crear con intención, cuidar los detalles y ofrecer piezas que hagan sentir especial a quien las elige.</p>
+        <p>Hoy PAFFU es mucho más que un emprendimiento. Es un proyecto que sigue creciendo, lleno de ideas, desafíos y nuevos sueños por cumplir.</p>
+        <p>Gracias por ser parte de nuestra historia y acompañarnos en cada nueva etapa.</p>
+        <p class="hist-firma">Con cariño, Gigi y Patty</p>
       </div>
-      <figure class="w-ph w-b"><img data-src="w-nina-playa" alt="Niña con polerón Paffu caminando por la playa" loading="lazy"></figure>
-      <figure class="w-ph w-c"><img data-src="w-polar-rojo" alt="Niño con Polar Pro Kids rojo" loading="lazy"></figure>
-      <figure class="w-ph w-d"><img data-src="w-chaleco-verde" alt="Chaleco tejido a mano verde con mangas de colores" loading="lazy"></figure>
     </div>
   </section>
 
